@@ -4,7 +4,6 @@ const PERCENTUAL_DESCONTO = 0.1;
 
 let itens = [];
 
-// Referências dos elementos do DOM
 const inputNome = document.querySelector("#nome");
 const inputPreco = document.querySelector("#preco");
 const inputQuantidade = document.querySelector("#quantidade");
@@ -20,13 +19,13 @@ const descontoEl = document.querySelector("#desconto");
 const statusEl = document.querySelector("#status-orcamento");
 const listaEl = document.querySelector("#lista");
 
-// Adicionar item
+
 btnAdicionar.addEventListener("click", function () {
   const nome = inputNome.value.trim();
   const preco = Number(inputPreco.value);
   const quantidade = Number(inputQuantidade.value);
 
-  // Validação (Guard Clauses)
+  
   if (nome === "") {
     mensagemEl.textContent = "Informe o nome do item.";
     inputNome.focus();
@@ -53,7 +52,7 @@ btnAdicionar.addEventListener("click", function () {
     quantidade: quantidade,
   });
 
-  // Limpa os campos para o próximo cadastro
+
   inputNome.value = "";
   inputPreco.value = "";
   inputQuantidade.value = "1";
@@ -62,7 +61,7 @@ btnAdicionar.addEventListener("click", function () {
   atualizarTela();
 });
 
-// Atualização da interface
+
 function atualizarTela() {
   listaEl.innerHTML = "";
   let total = 0;
@@ -82,14 +81,14 @@ function atualizarTela() {
     listaEl.appendChild(li);
   }
 
-  // Resumo numérico
+
   const saldo = LIMITE - total;
 
   qtdItensEl.textContent = itens.length;
   totalEl.textContent = "R$ " + total.toFixed(2);
   saldoEl.textContent = "R$ " + saldo.toFixed(2);
 
-  // Controle de orçamento
+  
   if (total > LIMITE) {
     statusEl.textContent = "Orçamento estourado!";
     statusEl.classList.add("alerta");
@@ -98,7 +97,7 @@ function atualizarTela() {
     statusEl.classList.remove("alerta");
   }
 
-  // Desconto progressivo
+
   if (total > LIMITE_DESCONTO) {
     const totalComDesconto = total * (1 - PERCENTUAL_DESCONTO);
 
@@ -110,7 +109,7 @@ function atualizarTela() {
   }
 }
 
-// Desfazer último item
+
 btnDesfazer.addEventListener("click", function () {
   if (itens.length === 0) {
     mensagemEl.textContent = "A lista já está vazia.";
@@ -122,12 +121,12 @@ btnDesfazer.addEventListener("click", function () {
   atualizarTela();
 });
 
-// Limpar toda a lista
+
 btnLimpar.addEventListener("click", function () {
   itens = [];
   mensagemEl.textContent = "";
   atualizarTela();
 });
 
-// Renderização inicial
+
 atualizarTela();
